@@ -127,7 +127,20 @@ def get_machine_health(conn: sqlite3.Connection, machine_id: int) -> dict[str, A
             (machine_id,),
         )
     ]
+    specialty = conn.execute(
+        """
+        SELECT dt.label
+        FROM brew_events be
+        JOIN drink_types dt ON dt.name = be.drink_type
+        WHERE be.machine_id = ?
+        GROUP BY dt.id
+        ORDER BY COUNT(*) DESC, dt.name ASC
+        LIMIT 1
+        """,
+        (machine_id,),
+    ).fetchone()
     return machine | {
+        "specialty": specialty["label"] if specialty else None,
         "brew_count": brews["count"],
         "last_brew": brews["last_brew"],
         "last_maintenance": dict(last_maintenance) if last_maintenance else None,

@@ -66,6 +66,7 @@ function renderMachineCards(healths) {
     card.innerHTML = `
       <h3>${m.name}</h3>
       <p class="badge">${m.has_telemetry ? "telemetry" : "manual log"}</p>
+      <p>Specialty: ${m.specialty || "none yet"}</p>
       <p>${m.brew_count} brews · last ${m.last_brew ? m.last_brew.slice(0, 16) : "never"}</p>
       <p>Last maintenance: ${maintenance}</p>
       ${errors}`;
