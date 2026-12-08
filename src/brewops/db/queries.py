@@ -133,7 +133,7 @@ def get_machine_health(conn: sqlite3.Connection, machine_id: int) -> dict[str, A
         FROM brew_events be
         JOIN drink_types dt ON dt.name = be.drink_type
         WHERE be.machine_id = ?
-        GROUP BY dt.id
+        GROUP BY dt.name
         ORDER BY COUNT(*) DESC, dt.name ASC
         LIMIT 1
         """,
